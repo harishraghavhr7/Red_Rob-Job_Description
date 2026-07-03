@@ -42,6 +42,13 @@ To comply with the 5-minute CPU constraint, all expensive model inference is com
 
 During the online ranking step, the pipeline only runs model inference on the **single input Job Description query** (takes < 0.1s on CPU) and performs a fast matrix dot-product for cosine similarity.
 
+### Generating Pre-computed Artifacts
+If you need to regenerate these preloads from the raw `candidates.jsonl` file, run:
+```bash
+python build_preloads.py --candidates candidates.jsonl --out preloads
+```
+*(Note: Pre-computation takes ~2 hours on CPU, but is much faster on GPU if CUDA is available. This step is a one-time pre-computation and is not part of the 5-minute online budget.)*
+
 ---
 
 ## 4. Anomaly Filtering & Honeypot Detection
