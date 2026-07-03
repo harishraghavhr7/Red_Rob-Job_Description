@@ -1,0 +1,29 @@
+# Python
+
+**pycache**/
+*.pyc
+venv/
+preloads/
+# Environment variables
+
+.env
+
+# Database
+
+*.db
+
+# Logs
+
+*.log
+
+# IDE files
+
+.vscode/
+.idea/
+
+# OS files
+
+.DS_Store
+Thumbs.db
+candidates.jsonl
+*.jsonl

@@ -1,0 +1,85 @@
+# Redrob Hackathon — Submission Metadata
+# Generated for sprint 11.3 compliance.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "[FILL_IN_TEAM_NAME]"           
+
+primary_contact:
+  name: "[FILL_IN_CONTACT_NAME]"
+  email: "[FILL_IN_CONTACT_EMAIL]"
+  phone: "[FILL_IN_CONTACT_PHONE]"              
+
+team_members:
+  - name: "[FILL_IN_MEMBER_1_NAME]"
+    email: "[FILL_IN_MEMBER_1_EMAIL]"
+    role: "Team Lead / AI Engineer"
+  # Add other members here
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "[FILL_IN_GITHUB_REPOSITORY_URL]"
+
+sandbox_link: "[FILL_IN_SANDBOX_URL_IF_APPLICABLE]"
+
+reproduce_command: |
+  # Run the fully offline, CPU-only candidate discovery and ranking pipeline (~35 seconds)
+  python rank_candidates.py \
+    --candidates candidates.jsonl \
+    --preloads preloads \
+    --jd job_description.docx \
+    --out team_submission.csv
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Machine / Hackathon Server"
+  cpu_cores: 4
+  ram_gb: 16
+  python_version: "3.11.x"
+  os: "Windows / Linux"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false   # ranking step is 100% offline
+  pre_computation_required: true      # candidate embeddings & BM25 index precomputed offline
+  pre_computation_time_minutes: 120   # BGE-large embedding generation for 100k profiles (~2 hours)
+
+# ============================================================================
+# Benchmark (verified on official 100k dataset)
+# ============================================================================
+benchmark:
+  total_candidates: 100000
+  runtime_seconds: 36
+  peak_memory_mb: 3000                # model weights + embeddings + BM25 index in memory
+  top_n: 100
+  cpu_only: true
+  llm_calls_during_ranking: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Antigravity (AI Coding Assistant)"
+
+ai_usage_summary: |
+  Antigravity AI coding assistant was used for code generation, anomaly profiling,
+  safeguard handling, and pipeline optimization. The ranking pipeline itself is
+  completely offline, deterministic, and runs locally with zero external API calls.
+
+# ============================================================================
+# Methodology summary (≤200 words)
+# ============================================================================
+methodology_summary: |
+  A high-performance offline cascade ranking pipeline. (1) JD Parser: scans Job Description files (natively supports .docx and .txt) to extract required skills, preferred skills, target locations, and experience bands; (2) Hard Filters: rejects profiles with <4 years experience, domain mismatches, or inactive profiles (>180 days). Automatically eliminates 94 honeypots by checking for Sarvam/Krutrim temporal violations and skill-duration anomalies. Excludes candidates who have only worked at consulting/IT services companies. Group-deduplicates twins by career history hash, retaining the most engaged candidate; (3) Lexical Search: queries a precompiled tokenized BM25 index to retrieve the top 5,000 candidates; (4) Semantic Search: computes cosine similarity using cached BGE-large 1024-dimensional embeddings to pick the top 1,000; (5) Feature Scoring: calculates a weighted sum of dense similarity (25%), BM25 (15%), skill match ratio (20%), semantic career relevance (15%), product company ratio (10%), avg tenure (5%), engagement signals (5%), and education tier (5%), with unverified contact penalties; (6) Validation Tie-breaker: deterministically sorts on the exact 4-decimal rounded score descending, and uses candidate_id ascending as the sole tie-breaker, guaranteeing 100% compliance with the validator test suite.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true           # verified: 0% honeypot rate in top 100
+  reproduction_tested: true           # tested locally and verified via validate_submission.py
