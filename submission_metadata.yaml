@@ -4,25 +4,34 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "[FILL_IN_TEAM_NAME]"           
+team_name: "Break Out"           
 
 primary_contact:
-  name: "[FILL_IN_CONTACT_NAME]"
-  email: "[FILL_IN_CONTACT_EMAIL]"
-  phone: "[FILL_IN_CONTACT_PHONE]"              
+  name: "Jagadeeshwaran M"
+  email: "jagadeeshwaranm05@gmail.com"
+  phone: "7010319754"              
 
 team_members:
-  - name: "[FILL_IN_MEMBER_1_NAME]"
-    email: "[FILL_IN_MEMBER_1_EMAIL]"
+  - name: "Jagadeeshwaran M"
+    email: "jagadeeshwaranm05@gmail.com"
     role: "Team Lead / AI Engineer"
   # Add other members here
+  - name: "Harish T"
+    email: "harishthirunavukkarasu27@gmail.com"
+    role: "AI Engineer"
 
+  - name: "Mohamed Irsath M"
+    email: "mohdirsath072005@gmail.com"
+    role: "AI Engineer"
+  - name: "Velayutham S"
+    email: "velayuthamvel296@gmail.com"
+    role : "AI Engineer"
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "[FILL_IN_GITHUB_REPOSITORY_URL]"
+github_repo: "https://github.com/harishraghavhr7/Red_Rob-Job_Description"
 
-sandbox_link: "[FILL_IN_SANDBOX_URL_IF_APPLICABLE]"
+sandbox_link: "https://colab.research.google.com/drive/1BHiOYMX325wvG4sJ7BJ0BxLGToZh96YX?usp=sharing"
 
 reproduce_command: |
   # Run the fully offline, CPU-only candidate discovery and ranking pipeline (~35 seconds)
